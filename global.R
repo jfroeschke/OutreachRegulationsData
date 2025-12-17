@@ -10,6 +10,9 @@ library(leaflet.esri)
 # ----- Load cleaned RDS layers -----
 rds_files <- list.files("RegAreas_All_RDS_clean", pattern = "\\.rds$", full.names = TRUE)
 
+## remove hogish
+rds_files <- rds_files[-10]
+
 # Create a named list of sf objects
 layers_list <- lapply(rds_files, readRDS)
 names(layers_list) <- tools::file_path_sans_ext(basename(rds_files))
@@ -30,6 +33,8 @@ names(layers_list) <- tools::file_path_sans_ext(basename(rds_files))
 # write.csv(layer_meta, "layer_meta.csv", row.names=FALSE)
 
 layer_meta <- read.csv("layer_meta.csv")
+
+layer_meta <- subset(layer_meta, RDS_name!="Gulf_Hogfish_Management_Area")
 
 # Gulf bounds
 gulf_bounds <- list(lng1 = -98, lat1 = 23, lng2 = -81, lat2 = 34)

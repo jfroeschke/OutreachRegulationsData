@@ -62,8 +62,9 @@ function(input, output, session) {
         data = sf_obj,
         color = "black",          # polygon border
         weight = 1,
-        fillColor = col,
-        fillOpacity = 0.5,
+        #fillColor = col,
+        fillColor = "green",
+        fillOpacity = 0.2,
         popup = popup_col,
         highlightOptions = highlightOptions(
           weight = 3,
